@@ -1,0 +1,559 @@
+{
+  "name": "uk-retail-sales",
+  "title": "Great Britain Retail Sales by Month since 1988",
+  "description": "British shoppers spend 29% more than they did in 2019 but bring home no more goods. Monthly retail sales in Great Britain since 1988, by amount bought and amount spent, for food shops, clothing, fuel and more, plus the share sold online since 2006.",
+  "keywords": [
+    "uk retail sales",
+    "great britain retail sales",
+    "retail sales index",
+    "retail sales volume uk",
+    "online sales as a percentage of retail sales uk",
+    "uk ecommerce share of retail",
+    "ons retail sales",
+    "uk consumer spending monthly",
+    "food store sales uk"
+  ],
+  "licenses": [
+    {
+      "name": "OGL-UK-3.0",
+      "title": "Open Government Licence v3.0. Contains public sector information from the Office for National Statistics.",
+      "path": "https://www.ons.gov.uk/help/termsandconditions"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Office for National Statistics, Retail Sales Index time series (DRSI)",
+      "path": "https://www.ons.gov.uk/businessindustryandtrade/retailindustry/datasets/retailsales"
+    },
+    {
+      "title": "Office for National Statistics, Retail sales, Great Britain (monthly bulletin)",
+      "path": "https://www.ons.gov.uk/businessindustryandtrade/retailindustry/bulletins/retailsales/latest"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "monthly",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 50,
+    "gate": {
+      "resources": {
+        "retail-sales": {
+          "key": [
+            "date",
+            "sector"
+          ],
+          "dateField": "date",
+          "maxKeyLoss": 0
+        },
+        "online-sales": {
+          "key": [
+            "date",
+            "sector"
+          ],
+          "dateField": "date",
+          "maxKeyLoss": 0
+        }
+      }
+    }
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "name": "retail-sales",
+      "path": "data/retail-sales.csv",
+      "title": "Monthly amount bought and amount spent by kind of shop in Great Britain, seasonally adjusted (1988 on; with fuel, 1996 on)",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "date",
+          "sector"
+        ],
+        "fields": [
+          {
+            "name": "date",
+            "type": "date",
+            "description": "First day of the month the figure is for. ONS months are really trading periods of four or five whole weeks; the index is average sales per week, so months compare fairly."
+          },
+          {
+            "name": "sector",
+            "type": "string",
+            "description": "Kind of shop. The two totals overlap, and Non-food stores is the sum of department, clothing, household goods and other non-food stores. Department stores also covers other shops selling a broad mix of goods. Non-store retailing is mostly online-only sellers, plus market stalls and mail order. Automotive fuel includes fuel sold by supermarkets.",
+            "constraints": {
+              "enum": [
+                "All retailing",
+                "All retailing excluding fuel",
+                "Food stores",
+                "Non-food stores",
+                "Department stores",
+                "Clothing and footwear stores",
+                "Household goods stores",
+                "Other non-food stores",
+                "Non-store retailing",
+                "Automotive fuel"
+              ]
+            }
+          },
+          {
+            "name": "volume_index",
+            "type": "number",
+            "description": "How much people bought: average weekly sales with price changes taken out, seasonally adjusted, where the 2024 average is 100."
+          },
+          {
+            "name": "value_index",
+            "type": "number",
+            "description": "How much people spent: average weekly sales in the prices of the day, seasonally adjusted, where the 2024 average is 100."
+          }
+        ]
+      }
+    },
+    {
+      "name": "online-sales",
+      "path": "data/online-sales.csv",
+      "title": "Monthly share of retail sales made online in Great Britain, by kind of shop (total from November 2006, the rest from 2008)",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "date",
+          "sector"
+        ],
+        "fields": [
+          {
+            "name": "date",
+            "type": "date",
+            "description": "First day of the month the figure is for. ONS months are really trading periods of four or five whole weeks; the index is average sales per week, so months compare fairly."
+          },
+          {
+            "name": "sector",
+            "type": "string",
+            "description": "Kind of shop. The total leaves out fuel, as ONS does for online sales.",
+            "constraints": {
+              "enum": [
+                "All retailing excluding fuel",
+                "Food stores",
+                "Non-food stores",
+                "Department stores",
+                "Clothing and footwear stores",
+                "Household goods stores",
+                "Other non-food stores",
+                "Non-store retailing"
+              ]
+            }
+          },
+          {
+            "name": "online_share",
+            "type": "number",
+            "description": "Sales made online as a percentage of all sales by that kind of shop, by value, seasonally adjusted. Starts in January 2008."
+          },
+          {
+            "name": "online_share_unadjusted",
+            "type": "number",
+            "description": "The same percentage as recorded, without seasonal adjustment, so it jumps each November and December. Starts in November 2006 for the total and January 2009 for each kind of shop."
+          },
+          {
+            "name": "online_spending_gbp_million_per_week",
+            "type": "number",
+            "description": "Average online spending per week in millions of pounds, in the prices of the day, seasonally adjusted. Starts in January 2008."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "spending-against-amount-bought",
+      "title": "British shoppers spend 29% more than in 2019 but buy no more",
+      "description": "Amount spent and amount bought each month at all retailers in Great Britain, including online sellers and petrol stations, with the 2019 average set to 100. The gap that has opened since 2021 is higher prices.",
+      "resources": [
+        "retail-sales"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 340,
+        "padding": {
+          "left": 5,
+          "top": 5,
+          "right": 12,
+          "bottom": 5
+        },
+        "transform": [
+          {
+            "filter": "datum.sector == 'All retailing'"
+          },
+          {
+            "calculate": "toDate(datum.date)",
+            "as": "month"
+          },
+          {
+            "calculate": "utcyear(datum.month) == 2019 ? toNumber(datum.volume_index) : null",
+            "as": "vol19"
+          },
+          {
+            "calculate": "utcyear(datum.month) == 2019 ? toNumber(datum.value_index) : null",
+            "as": "val19"
+          },
+          {
+            "joinaggregate": [
+              {
+                "op": "mean",
+                "field": "vol19",
+                "as": "volbase"
+              },
+              {
+                "op": "mean",
+                "field": "val19",
+                "as": "valbase"
+              },
+              {
+                "op": "max",
+                "field": "month",
+                "as": "latest"
+              }
+            ]
+          },
+          {
+            "calculate": "100 * toNumber(datum.value_index) / datum.valbase",
+            "as": "Amount spent"
+          },
+          {
+            "calculate": "100 * toNumber(datum.volume_index) / datum.volbase",
+            "as": "Amount bought"
+          },
+          {
+            "fold": [
+              "Amount spent",
+              "Amount bought"
+            ],
+            "as": [
+              "measure",
+              "level"
+            ]
+          },
+          {
+            "calculate": "toNumber(datum.month) == toNumber(datum.latest) ? format(datum.level, '.0f') : ''",
+            "as": "label"
+          }
+        ],
+        "encoding": {
+          "x": {
+            "field": "month",
+            "type": "temporal",
+            "scale": {
+              "type": "utc"
+            },
+            "axis": {
+              "title": "Year",
+              "format": "%Y",
+              "tickCount": 10,
+              "grid": false
+            }
+          },
+          "y": {
+            "field": "level",
+            "type": "quantitative",
+            "scale": {
+              "domain": [
+                0,
+                140
+              ]
+            },
+            "axis": {
+              "title": "Sales, 2019 average = 100",
+              "tickCount": 7
+            }
+          },
+          "color": {
+            "field": "measure",
+            "type": "nominal",
+            "title": null,
+            "scale": {
+              "domain": [
+                "Amount spent",
+                "Amount bought"
+              ],
+              "range": [
+                "#111827",
+                "#8b929d"
+              ]
+            },
+            "legend": {
+              "orient": "top",
+              "symbolType": "stroke",
+              "symbolStrokeWidth": 3,
+              "labelFontSize": 12
+            }
+          }
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "line",
+              "strokeWidth": 2
+            },
+            "encoding": {
+              "tooltip": [
+                {
+                  "field": "month",
+                  "type": "temporal",
+                  "title": "Month",
+                  "format": "%B %Y"
+                },
+                {
+                  "field": "measure",
+                  "type": "nominal",
+                  "title": "Measure"
+                },
+                {
+                  "field": "level",
+                  "type": "quantitative",
+                  "title": "2019 average = 100",
+                  "format": ".1f"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.label != ''"
+              }
+            ],
+            "mark": {
+              "type": "point",
+              "filled": true,
+              "size": 55,
+              "opacity": 1
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.label != ''"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "right",
+              "dx": -2,
+              "dy": -14,
+              "fontSize": 13,
+              "fontWeight": "bold"
+            },
+            "encoding": {
+              "text": {
+                "field": "label",
+                "type": "nominal"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "online-share",
+      "title": "Online took 37% of British retail spending at its 2021 peak and takes 30% now",
+      "description": "Share of retail spending made online each month since January 2008, leaving out fuel. Seasonally adjusted. Dots mark the last month before the pandemic, the peak and the latest month.",
+      "resources": [
+        "online-sales"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 320,
+        "padding": {
+          "left": 5,
+          "top": 5,
+          "right": 12,
+          "bottom": 5
+        },
+        "transform": [
+          {
+            "filter": "datum.sector == 'All retailing excluding fuel' && isValid(datum.online_share) && datum.online_share != ''"
+          },
+          {
+            "calculate": "toDate(datum.date)",
+            "as": "month"
+          },
+          {
+            "calculate": "toNumber(datum.online_share)",
+            "as": "share"
+          },
+          {
+            "joinaggregate": [
+              {
+                "op": "max",
+                "field": "share",
+                "as": "peak"
+              },
+              {
+                "op": "max",
+                "field": "month",
+                "as": "latest"
+              }
+            ]
+          },
+          {
+            "calculate": "datum.share == datum.peak ? 'peak' : toNumber(datum.month) == toNumber(datum.latest) ? 'latest' : utcFormat(datum.month, '%Y-%m') == '2020-02' ? 'before' : ''",
+            "as": "kind"
+          },
+          {
+            "calculate": "format(datum.share, '.0f') + '% in ' + utcFormat(datum.month, '%b %Y')",
+            "as": "label"
+          }
+        ],
+        "encoding": {
+          "x": {
+            "field": "month",
+            "type": "temporal",
+            "scale": {
+              "type": "utc"
+            },
+            "axis": {
+              "title": "Year",
+              "format": "%Y",
+              "tickCount": 10,
+              "grid": false
+            }
+          },
+          "y": {
+            "field": "share",
+            "type": "quantitative",
+            "scale": {
+              "domain": [
+                0,
+                40
+              ]
+            },
+            "axis": {
+              "title": "Sales made online, % of retail spending",
+              "tickCount": 5
+            }
+          }
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "line",
+              "strokeWidth": 2,
+              "color": "#111827"
+            },
+            "encoding": {
+              "tooltip": [
+                {
+                  "field": "month",
+                  "type": "temporal",
+                  "title": "Month",
+                  "format": "%B %Y"
+                },
+                {
+                  "field": "share",
+                  "type": "quantitative",
+                  "title": "Share of sales made online, %",
+                  "format": ".1f"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.kind != ''"
+              }
+            ],
+            "mark": {
+              "type": "point",
+              "filled": true,
+              "size": 60,
+              "opacity": 1,
+              "color": "#111827"
+            },
+            "encoding": {
+              "tooltip": [
+                {
+                  "field": "month",
+                  "type": "temporal",
+                  "title": "Month",
+                  "format": "%B %Y"
+                },
+                {
+                  "field": "share",
+                  "type": "quantitative",
+                  "title": "Share of sales made online, %",
+                  "format": ".1f"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.kind == 'peak'"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 12,
+              "fontWeight": "bold",
+              "color": "#111827",
+              "dx": 9,
+              "dy": -4,
+              "align": "left"
+            },
+            "encoding": {
+              "text": {
+                "field": "label",
+                "type": "nominal"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.kind == 'before'"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 12,
+              "fontWeight": "bold",
+              "color": "#111827",
+              "dx": -6,
+              "dy": -12,
+              "align": "right"
+            },
+            "encoding": {
+              "text": {
+                "field": "label",
+                "type": "nominal"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.kind == 'latest'"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 12,
+              "fontWeight": "bold",
+              "color": "#111827",
+              "dx": 2,
+              "dy": -16,
+              "align": "right"
+            },
+            "encoding": {
+              "text": {
+                "field": "label",
+                "type": "nominal"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
