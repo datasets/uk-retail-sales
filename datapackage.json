@@ -1,7 +1,7 @@
 {
   "name": "uk-retail-sales",
   "title": "Great Britain Retail Sales by Month since 1988",
-  "description": "British shoppers spend 29% more than they did in 2019 but bring home no more goods. Monthly retail sales in Great Britain since 1988, by amount bought and amount spent, for food shops, clothing, fuel and more, plus the share sold online since 2006.",
+  "description": "British shoppers spend about 30% more than in 2019, petrol included, for roughly the same amount of goods. Monthly retail sales in Great Britain since 1988, by amount bought and amount spent, for food shops, clothing, fuel and more, plus the share sold online since 2006.",
   "keywords": [
     "uk retail sales",
     "great britain retail sales",
@@ -163,7 +163,7 @@
   "views": [
     {
       "name": "spending-against-amount-bought",
-      "title": "British shoppers spend 29% more than in 2019 but buy no more",
+      "title": "British shoppers spend about 30% more than in 2019 for roughly the same amount of goods",
       "description": "Amount spent and amount bought each month at all retailers in Great Britain, including online sellers and petrol stations, with the 2019 average set to 100. The gap that has opened since 2021 is higher prices.",
       "resources": [
         "retail-sales"
@@ -353,7 +353,7 @@
     },
     {
       "name": "online-share",
-      "title": "Online took 37% of British retail spending at its 2021 peak and takes 30% now",
+      "title": "Online took 37% of British retail spending at its 2021 peak and takes about 30% now",
       "description": "Share of retail spending made online each month since January 2008, leaving out fuel. Seasonally adjusted. Dots mark the last month before the pandemic, the peak and the latest month.",
       "resources": [
         "online-sales"

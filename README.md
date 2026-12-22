@@ -1,8 +1,8 @@
-British shoppers spent 29% more in November 2026 than in an average month of 2019, yet they bought no more: the amount sold was 0.2% lower. This dataset has monthly retail sales in Great Britain since 1988 by kind of shop, counted two ways, by how much people buy and by how much they spend, plus the share sold online. These Office for National Statistics (ONS) figures are the ones usually reported as "UK retail sales".
+British shoppers spent 29% more in November 2026 than in an average month of 2019, petrol included, for about the same amount of goods. This dataset has monthly retail sales in Great Britain since 1988 by kind of shop, counted two ways, by how much people buy and by how much they spend, plus the share sold online. These Office for National Statistics (ONS) figures are the ones usually reported as "UK retail sales".
 
 ## What stands out
 
-- **The amount bought has been below its 2019 average for 55 months in a row**, from May 2022 to November 2026. Petrol and diesel are part of the reason, down 15%. Without fuel, sales are 1.5% above 2019, for 30% more money.
+- **The amount bought has been below its 2019 average for 55 months in a row**, from May 2022 to November 2026, but only just, and only because people buy 15% less petrol and diesel. Without fuel, the amount bought is 1.5% above 2019, for 30% more money.
 - **Food shops sell 6% less than in 2019 while taking 31% more.** The amount of food shoppers buy there is back to where it was in 2015.
 - **April 2020 was the sharpest monthly fall since the series with fuel began in 1996.** Sales dropped 18% in a month. Non-food shops sold less than half of what they had in February, while food shops sold 5% more. By July total sales were above February's.
 - **Online's share nearly doubled in a year.** It went from 20% of spending in February 2020 to a peak of 37% in February 2021, fell to 26% in mid-2022 and has climbed back to 30%, the highest since April 2021. For food shops it is 11%.
