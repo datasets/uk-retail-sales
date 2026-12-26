@@ -2,7 +2,7 @@ British shoppers spent 29% more in November 2026 than in an average month of 201
 
 ## What stands out
 
-- **The amount bought has been below its 2019 average for 55 months in a row**, from May 2022 to November 2026, but only just, and only because people buy 15% less petrol and diesel. Without fuel, the amount bought is 1.5% above 2019, for 30% more money.
+- **The amount bought has been below its 2019 average for 55 months in a row**, from May 2022 to November 2026. It was about 4% below in 2023 and 2024 and is now only just below, because people buy 15% less petrol and diesel. Without fuel, the amount bought was also below 2019 for most of that time, but is now 1.5% above, for 30% more money.
 - **Food shops sell 6% less than in 2019 while taking 31% more.** The amount of food shoppers buy there is back to where it was in 2015.
 - **April 2020 was the sharpest monthly fall since the series with fuel began in 1996.** Sales dropped 18% in a month. Non-food shops sold less than half of what they had in February, while food shops sold 5% more. By July total sales were above February's.
 - **Online's share nearly doubled in a year.** It went from 20% of spending in February 2020 to a peak of 37% in February 2021, fell to 26% in mid-2022 and has climbed back to 30%, the highest since April 2021. For food shops it is 11%.
